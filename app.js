@@ -567,4 +567,29 @@ function initApp() {
 
   document.getElementById("btnPrev7").onclick = () => { viewStartDate.setDate(viewStartDate.getDate() - 7); renderGantt(); };
   document.getElementById("btnNext7").onclick = () => { viewStartDate.setDate(viewStartDate.getDate() + 7); renderGantt(); };
+  document.getElementById("btnToday").onclick = () => { viewStartDate = new Date(); viewStartDate.setDate(viewStartDate.getDate() - 4); renderGantt(); };
+
+  document.getElementById("btnNewBatch").onclick = () => openBatchModal();
+  document.getElementById("btnSaveBatch").onclick = saveBatch;
+  document.getElementById("btnDeleteBatch").onclick = deleteBatch;
+
+  document.getElementById("btnOpenFinished").onclick = () => openModal("finishedModal");
+  document.getElementById("btnSaveFinished").onclick = saveFinished;
+
+  document.getElementById("btnAdjustEmpty").onclick = adjustEmptyStock;
+  document.getElementById("btnAddKeg").onclick = addClientKeg;
+
+  document.getElementById("btnOpenRaw").onclick = () => openModal("rawModal");
+  document.getElementById("btnSaveRaw").onclick = saveRaw;
+
+  document.getElementById("btnOpenOrder").onclick = () => openModal("orderModal");
+  document.getElementById("btnDashNewOrder").onclick = () => openModal("orderModal");
+  document.getElementById("btnSaveOrder").onclick = saveOrder;
+
+  document.getElementById("btnBackup").onclick = exportBackup;
+
+  loadFromCloud();
+}
+
+initApp();
 
