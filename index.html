@@ -1,0 +1,257 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Birrificio Tsunami — Gestionale</title>
+  <link rel="stylesheet" href="style.css" />
+  <script src="https://jsdelivr.net"></script>
+</head>
+<body>
+
+  <header class="topbar">
+    <div class="topbar-inner">
+      <div class="brand-wrap">
+        <div class="logo-box">🍺</div>
+        <div>
+          <h1>BIRRIFICIO TSUNAMI</h1>
+          <span class="subtitle">Cantina, Magazzino, Vuoti & Ordini</span>
+        </div>
+      </div>
+      <div class="actions-wrap">
+        <span id="syncStatus" class="badge">Connessione...</span>
+        <button id="btnBackup" class="btn btn-dark btn-sm">Backup JSON</button>
+      </div>
+    </div>
+    <nav class="navbar">
+      <div class="nav-inner">
+        <button data-tab="dashboard" class="tab-btn active">📊 Panoramica</button>
+        <button data-tab="cantina" class="tab-btn">🛢️ Cantina & Tini</button>
+        <button data-tab="finito" class="tab-btn">📦 Prodotto Finito & Vuoti</button>
+        <button data-tab="materie" class="tab-btn">🌾 Materie Prime</button>
+        <button data-tab="ordini" class="tab-btn">🚚 Ordini Clienti</button>
+      </div>
+    </nav>
+  </header>
+
+  <main class="container">
+
+    <!-- 0. PANORAMICA -->
+    <section id="sec-dashboard" class="tab-section">
+      <div id="kpiGrid" class="kpi-grid"></div>
+      <div class="grid-2">
+        <div class="card">
+          <div class="card-head">
+            <h2>Stato Fermentatori & BT</h2>
+            <button data-goto="cantina" class="link-btn">Apri Gantt →</button>
+          </div>
+          <div id="dashTanks"></div>
+        </div>
+        <div class="card">
+          <div class="card-head">
+            <h2>Ordini da Consegnare</h2>
+            <button id="btnDashNewOrder" class="btn btn-indigo btn-sm">+ Nuovo Ordine</button>
+          </div>
+          <div id="dashOrders"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 1. CANTINA -->
+    <section id="sec-cantina" class="tab-section hidden">
+      <div class="card toolbar">
+        <div class="btn-group">
+          <button id="btnPrev7" class="btn btn-light">◀ 7 gg</button>
+          <button id="btnToday" class="btn btn-light">Oggi</button>
+          <button id="btnNext7" class="btn btn-light">7 gg ▶</button>
+        </div>
+        <div class="legend-group">
+          <span class="legend"><i class="dot tsunami"></i> Tsunami</span>
+          <span class="legend"><i class="dot flame"></i> Flame</span>
+          <button id="btnNewBatch" class="btn btn-primary">+ Nuova Cotta</button>
+        </div>
+      </div>
+      <div class="gantt-wrapper">
+        <div id="ganttContainer"></div>
+      </div>
+      <div class="card">
+        <h3 class="section-label">Dettaglio Cotti in Corso</h3>
+        <div id="batchCards" class="grid-3"></div>
+      </div>
+    </section>
+
+    <!-- 2. PRODOTTO FINITO & VUOTI -->
+    <section id="sec-finito" class="tab-section hidden">
+      <div class="card">
+        <div class="card-head">
+          <div>
+            <h2>Magazzino Prodotto Finito</h2>
+            <p class="muted">Giacenze pronte alla vendita per linea e formato</p>
+          </div>
+          <button id="btnOpenFinished" class="btn btn-green">+ Carica Confezionato</button>
+        </div>
+        <div id="finishedList"></div>
+      </div>
+      <div class="grid-2">
+        <div class="card">
+          <h2>Vuoti in Birrificio</h2>
+          <p class="muted mb-3">Fusti acciaio, PET e imballi disponibili in sede</p>
+          <div id="emptyStockList"></div>
+          <div class="inline-form">
+            <select id="newEmptyType">
+              <option value="Fusti Acciaio 30L">Fusti Acciaio 30L</option>
+              <option value="Fusti Acciaio 25L">Fusti Acciaio 25L</option>
+              <option value="Fusti Acciaio 20L">Fusti Acciaio 20L</option>
+              <option value="Fusti Acciaio 15L">Fusti Acciaio 15L</option>
+              <option value="Fusti PET 24L">Fusti PET 24L</option>
+              <option value="Fusti PET 20L">Fusti PET 20L</option>
+              <option value="Cartoni Bottiglie 33cl">Cartoni Bottiglie 33cl</option>
+              <option value="Cartoni Bottiglie 75cl">Cartoni Bottiglie 75cl</option>
+              <option value="Vassoi Lattine 33cl">Vassoi Lattine 33cl</option>
+            </select>
+            <input type="number" id="newEmptyQty" placeholder="+/-" class="w-small" />
+            <button id="btnAdjustEmpty" class="btn btn-dark">OK</button>
+          </div>
+        </div>
+        <div class="card">
+          <h2>Fusti Acciaio presso Clienti</h2>
+          <p class="muted mb-3">Vuoti a rendere da ritirare dai locali</p>
+          <div id="clientKegsList"></div>
+          <div class="inline-form">
+            <input type="text" id="kegClientName" placeholder="Nome Cliente" />
+            <select id="kegClientFormat" class="w-med">
+              <option value="Acciaio 30L">Acciaio 30L</option>
+              <option value="Acciaio 25L">Acciaio 25L</option>
+              <option value="Acciaio 20L">Acciaio 20L</option>
+              <option value="Acciaio 15L">Acciaio 15L</option>
+            </select>
+            <input type="number" id="kegClientQty" placeholder="N°" class="w-small" />
+            <button id="btnAddKeg" class="btn btn-amber">+</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. MATERIE PRIME -->
+    <section id="sec-materie" class="tab-section hidden">
+      <div class="card">
+        <div class="card-head">
+          <div>
+            <h2>Magazzino Materie Prime</h2>
+            <p class="muted">Malti, luppoli, lieviti e coadiuvanti</p>
+          </div>
+          <button id="btnOpenRaw" class="btn btn-amber">+ Nuova Materia Prima</button>
+        </div>
+        <div id="rawList"></div>
+      </div>
+    </section>
+
+    <!-- 4. ORDINI CLIENTI -->
+    <section id="sec-ordini" class="tab-section hidden">
+      <div class="card">
+        <div class="card-head">
+          <div>
+            <h2>Ordini Clienti & Consegne</h2>
+            <p class="muted">Segna consegnato per scaricare il prodotto finito e tracciare i fusti acciaio</p>
+          </div>
+          <button id="btnOpenOrder" class="btn btn-indigo">+ Nuovo Ordine</button>
+        </div>
+        <div id="ordersList"></div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- MODALI -->
+  <div id="batchModal" class="modal-bg hidden">
+    <div class="modal">
+      <h3 id="batchModalTitle">Nuova Cotta</h3>
+      <input type="hidden" id="batchId" />
+      <div class="field"><label>Birra</label><select id="batchBeer"></select></div>
+      <div class="grid-2-tight">
+        <div class="field"><label>Serbatoio</label><select id="batchTank"></select></div>
+        <div class="field"><label>Lotto</label><input type="text" id="batchLot" placeholder="es. L26-01" /></div>
+      </div>
+      <div class="grid-3-tight">
+        <div class="field"><label>Data Inizio</label><input type="date" id="batchStart" /></div>
+        <div class="field"><label>Giorni</label><input type="number" id="batchDays" value="14" /></div>
+        <div class="field"><label>Volume (HL)</label><input type="number" step="0.5" id="batchVol" value="14" /></div>
+      </div>
+      <div class="field">
+        <label>Fase</label>
+        <select id="batchStatus">
+          <option value="Fermentazione">Fermentazione</option>
+          <option value="Dry Hopping">Dry Hopping</option>
+          <option value="Maturazione">Maturazione / Cold Crash</option>
+          <option value="Pronta Confezionamento">Pronta Confezionamento</option>
+        </select>
+      </div>
+      <div class="field"><label>Note Tecniche</label><input type="text" id="batchNotes" placeholder="OG, FG, Temp..." /></div>
+      <div class="modal-foot">
+        <button id="btnDeleteBatch" class="btn btn-danger hidden">Elimina</button>
+        <div class="btn-group ml-auto">
+          <button data-close="batchModal" class="btn btn-light">Annulla</button>
+          <button id="btnSaveBatch" class="btn btn-primary">Salva Cotta</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div id="finishedModal" class="modal-bg hidden">
+    <div class="modal">
+      <h3>Carica Prodotto Finito</h3>
+      <div class="field"><label>Birra</label><select id="finBeer"></select></div>
+      <div class="field"><label>Formato</label><select id="finFormat"></select></div>
+      <div class="field"><label>Quantità (Cartoni / Fusti)</label><input type="number" id="finQty" value="10" /></div>
+      <div class="modal-foot">
+        <button data-close="finishedModal" class="btn btn-light">Annulla</button>
+        <button id="btnSaveFinished" class="btn btn-green">Carica</button>
+      </div>
+    </div>
+  </div>
+
+  <div id="rawModal" class="modal-bg hidden">
+    <div class="modal">
+      <h3>Nuova Materia Prima</h3>
+      <div class="field">
+        <label>Categoria</label>
+        <select id="rawCat">
+          <option value="Malto">Malto</option>
+          <option value="Luppolo">Luppolo</option>
+          <option value="Lievito">Lievito</option>
+          <option value="Coadiuvanti">Coadiuvanti</option>
+          <option value="Imballaggi">Imballaggi</option>
+        </select>
+      </div>
+      <div class="field"><label>Articolo</label><input type="text" id="rawName" placeholder="es. Malto Pilsner (kg)" /></div>
+      <div class="grid-2-tight">
+        <div class="field"><label>Quantità</label><input type="number" id="rawQty" value="100" /></div>
+        <div class="field"><label>Scorta Minima</label><input type="number" id="rawMin" value="20" /></div>
+      </div>
+      <div class="modal-foot">
+        <button data-close="rawModal" class="btn btn-light">Annulla</button>
+        <button id="btnSaveRaw" class="btn btn-amber">Salva</button>
+      </div>
+    </div>
+  </div>
+
+  <div id="orderModal" class="modal-bg hidden">
+    <div class="modal">
+<h3>Nuovo Ordine Cliente</h3>
+      <div class="field"><label>Cliente / Locale</label><input type="text" id="ordClient" placeholder="Nome Pub / Ristorante" /></div>
+      <div class="field"><label>Birra</label><select id="ordBeer"></select></div>
+      <div class="grid-2-tight">
+        <div class="field"><label>Formato</label><select id="ordFormat"></select></div>
+        <div class="field"><label>Quantità</label><input type="number" id="ordQty" value="2" /></div>
+      </div>
+      <div class="field"><label>Note Consegna</label><input type="text" id="ordNotes" placeholder="Giorno o fascia oraria" /></div>
+      <div class="modal-foot">
+        <button data-close="orderModal" class="btn btn-light">Annulla</button>
+        <button id="btnSaveOrder" class="btn btn-indigo">Crea Ordine</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
