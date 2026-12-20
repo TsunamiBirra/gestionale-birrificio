@@ -248,7 +248,7 @@ function buildRecipeRows(containerId, count, categoryName, savedItems) {
   const box = document.getElementById(containerId);
   if (!box) return;
   box.innerHTML = "";
-  const list = Array.isArray(savedItems) ? savedItems : [];
+  const list = Array.isArray(savedItems) ? savedItems : new Array();
   const options = appState.rawMaterials.filter(r => r.cat === categoryName);
 
   for (let i = 0; i < count; i++) {
@@ -285,7 +285,6 @@ function buildRecipeRows(containerId, count, categoryName, savedItems) {
   }
 }
 
-
 function renderRecipes() {
   const sel = document.getElementById("recBeerSelect");
   if (!sel) return;
@@ -302,7 +301,7 @@ function renderRecipes() {
   const beerKey = sel.value || (appState.beers[0] ? appState.beers[0].line + " - " + appState.beers[0].name : "");
   if (beerKey && sel.value !== beerKey) sel.value = beerKey;
 
-  const rec = appState.recipes[beerKey] || { style: "", density: "", plato: "", malts: [], hops: [], yeasts: [], others: [] };
+  const rec = appState.recipes[beerKey] || { style: "", density: "", plato: "", malts: new Array(), hops: new Array(), yeasts: new Array(), others: new Array() };
   document.getElementById("recStyle").value = rec.style || "";
   document.getElementById("recDensity").value = rec.density || "";
   document.getElementById("recPlato").value = rec.plato || "";
@@ -312,7 +311,6 @@ function renderRecipes() {
   buildRecipeRows("recYeastsList", 2, "Lievito", rec.yeasts);
   buildRecipeRows("recOthersList", 5, "Coadiuvanti", rec.others);
 }
-
 function readRecipeRows(containerId) {
   const box = document.getElementById(containerId);
   if (!box) return [];
