@@ -810,8 +810,10 @@ document.getElementById("btnSaveRaw").onclick = saveRaw;
 document.getElementById("btnOpenOrder").onclick = () => openModal("orderModal");
 document.getElementById("btnDashNewOrder").onclick = () => openModal("orderModal");
 document.getElementById("btnSaveOrder").onclick = saveOrder;
-document.getElementById("btnBackup").onclick = exportBackup;
-loadFromCloud();
+  document.getElementById("btnBackup").onclick = exportBackup;
+
+  loadFromCloud();
 }
+}
+
 initApp();
-    
