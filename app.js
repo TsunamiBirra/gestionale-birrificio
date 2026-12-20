@@ -818,8 +818,7 @@ document.getElementById("btnDashNewOrder").onclick = () => openModal("orderModal
 document.getElementById("btnSaveOrder").onclick = saveOrder;
   document.getElementById("btnBackup").onclick = exportBackup;
 
-loadFromCloud();
-});
+  loadFromCloud();
 }
 
 initApp();
