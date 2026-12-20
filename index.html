@@ -29,6 +29,7 @@
         <button data-tab="cantina" class="tab-btn">🛢️ Cantina & Tini</button>
         <button data-tab="finito" class="tab-btn">📦 Prodotto Finito & Vuoti</button>
         <button data-tab="materie" class="tab-btn">🌾 Materie Prime</button>
+        <button data-tab="ricette" class="tab-btn">📋 Ricette</button>
         <button data-tab="ordini" class="tab-btn">🚚 Ordini Clienti</button>
       </div>
     </nav>
@@ -146,6 +147,66 @@
       </div>
     </section>
 
+    <!-- 3B. RICETTE -->
+    <section id="sec-ricette" class="tab-section hidden">
+      <div class="card">
+        <div class="card-head">
+          <div>
+            <h2>Archivio Ricette Birre</h2>
+            <p class="muted">Configurazione tecnica e distinta base ingredienti (Tsunami &amp; Flame)</p>
+          </div>
+          <div class="btn-group">
+            <button id="btnAddRecipe" class="btn btn-primary">+ Aggiungi ricetta</button>
+            <button id="btnSaveRecipe" class="btn btn-green">Salva Ricetta</button>
+          </div>
+        </div>
+
+        <div class="grid-2-tight mb-3">
+          <div class="field">
+            <label>Ricetta Birra</label>
+            <select id="recBeerSelect"></select>
+          </div>
+          <div class="field">
+            <label>Stile</label>
+            <input type="text" id="recStyle" placeholder="es. American IPA, Pilsner, Imperial Stout..." />
+          </div>
+        </div>
+
+        <div class="grid-2-tight mb-3">
+          <div class="field">
+            <label>Densità (OG)</label>
+            <input type="number" step="0.001" id="recDensity" placeholder="es. 1.052" />
+          </div>
+          <div class="field">
+            <label>Gradi Plato (°P)</label>
+            <input type="number" step="0.1" id="recPlato" placeholder="es. 13.0" />
+          </div>
+        </div>
+
+        <div class="sub-box">
+          <label class="box-title">Malti e Cereali (12 righe — da Categoria: Malto)</label>
+          <div id="recMaltsList" class="rec-rows"></div>
+        </div>
+
+        <div class="sub-box">
+          <label class="box-title">Luppoli (10 righe — da Categoria: Luppolo)</label>
+          <div id="recHopsList" class="rec-rows"></div>
+        </div>
+
+        <div class="grid-2">
+          <div class="sub-box">
+            <label class="box-title">Lievito (2 righe — da Categoria: Lievito)</label>
+            <div id="recYeastsList" class="rec-rows"></div>
+          </div>
+          <div class="sub-box">
+            <label class="box-title">Altro (5 righe — da Categoria: Coadiuvanti)</label>
+            <div id="recOthersList" class="rec-rows"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    
     <!-- 4. ORDINI CLIENTI -->
     <section id="sec-ordini" class="tab-section hidden">
       <div class="card">
