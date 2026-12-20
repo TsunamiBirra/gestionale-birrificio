@@ -255,7 +255,7 @@ function buildRecipeRows(containerId, count, categoryName, savedItems) {
   const box = document.getElementById(containerId);
   if (!box) return;
   box.innerHTML = "";
-  const list = Array.isArray(savedItems) ? savedItems : new Array();
+  const list = Array.isArray(savedItems) ? savedItems : [];
   const options = appState.rawMaterials.filter(r => r.cat === categoryName);
 
   for (let i = 0; i < count; i++) {
@@ -273,7 +273,7 @@ function buildRecipeRows(containerId, count, categoryName, savedItems) {
       sel.appendChild(opt);
     });
 
-    const saved = list[i] || { name: "", qty: "" };
+    const saved = (list.length > i && list[i]) ? list[i] : { name: "", qty: "" };
     if (saved.name && !options.some(m => m.name === saved.name)) {
       const extraOpt = el("option", "", saved.name);
       extraOpt.value = saved.name;
