@@ -50,7 +50,7 @@ function refreshBeerSelects() {
   });
 }
 
-function renderAll() { renderDashboard(); renderGantt(); renderFinished(); renderEmpties(); renderRaw(); renderOrders(); }
+function renderAll() { renderDashboard(); renderGantt(); renderFinished(); renderEmpties(); renderRaw(); renderRecipes(); renderOrders(); }
 
 function renderDashboard() {
   const kpiBox = document.getElementById("kpiGrid"); kpiBox.innerHTML = "";
