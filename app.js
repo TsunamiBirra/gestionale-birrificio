@@ -16,7 +16,7 @@ const PACK_SPECS = [
   {key:"k30",check:"pkK30Check",qty:"pkK30Qty",lit:"pkK30Lit",lpu:30,blk:1,lbl:"Fusto 30 L"}
 ];
 
-let appState = { beers:[...DEFAULT_BEERS], batches:[], finished:[], emptyStock:{"Fusti Acciaio 30L":20,"Fusti Acciaio 25L":15,"Fusti Acciaio 20L":25,"Fusti Acciaio 15L":10,"Fusti PET 24L":40,"Fusti PET 20L":40}, clientKegs:[], rawMaterials:[{id:"r1",cat:"Malto",name:"Malto Pilsner (kg)",qty:500,min:150}], orders:[] };
+let appState = { beers:[...DEFAULT_BEERS], recipes: {}, batches:[], finished:[], emptyStock:{"Fusti Acciaio 30L":20,"Fusti Acciaio 25L":15,"Fusti Acciaio 20L":25,"Fusti Acciaio 15L":10,"Fusti PET 24L":40,"Fusti PET 20L":40}, clientKegs:[], rawMaterials:[{id:"r1",cat:"Malto",name:"Malto Pilsner (kg)",qty:500,min:150}], orders:[] };
 let viewStartDate = new Date(); viewStartDate.setDate(viewStartDate.getDate() - 4);
 
 function el(tag, cls, txt) { const n = document.createElement(tag); if (cls) n.className = cls; if (txt !== undefined) n.textContent = txt; return n; }
@@ -43,7 +43,7 @@ async function saveToCloud() {
 }
 
 function refreshBeerSelects() {
-  ["batchBeer", "finBeer", "ordBeer"].forEach(id => {
+  ["batchBeer", "finBeer", "ordBeer", "recBeerSelect"].forEach(id => {
     const sel = document.getElementById(id); if (!sel) return; const prev = sel.value; sel.innerHTML = "";
     appState.beers.forEach(b => { const o = el("option", "", "[" + b.line + "] " + b.name); o.value = b.line + " - " + b.name; sel.appendChild(o); });
     if (prev) sel.value = prev;
