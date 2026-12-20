@@ -22,7 +22,14 @@ let viewStartDate = new Date(); viewStartDate.setDate(viewStartDate.getDate() - 
 function el(tag, cls, txt) { const n = document.createElement(tag); if (cls) n.className = cls; if (txt !== undefined) n.textContent = txt; return n; }
 function calcDaysSince(d) { if (!d) return 0; const s = new Date(d + "T00:00:00"), n = new Date(), t = new Date(n.getFullYear(), n.getMonth(), n.getDate()); return Math.max(0, Math.floor((t - s) / 86400000)); }
 function setBadge(t, s) { const b = document.getElementById("syncStatus"); b.textContent = t; b.className = "badge" + (s ? " " + s : ""); }
-function switchTab(t) { document.querySelectorAll(".tab-section").forEach(s => s.classList.add("hidden")); document.querySelectorAll(".tab-btn").forEach(b => b.classList.remove("active")); document.getElementById("sec-" + t).classList.remove("hidden"); document.querySelector('[data-tab="' + t + '"]').classList.add("active"); }
+function switchTab(t) {
+  document.querySelectorAll(".tab-section").forEach(s => s.classList.add("hidden"));
+  document.querySelectorAll(".tab-btn").forEach(b => b.classList.remove("active"));
+  document.getElementById("sec-" + t).classList.remove("hidden");
+  document.querySelector('[data-tab="' + t + '"]').classList.add("active");
+  if (t === "ricette" && typeof renderRecipes === "function") renderRecipes();
+}
+
 function openModal(id) { document.getElementById(id).classList.remove("hidden"); }
 function closeModal(id) { document.getElementById(id).classList.add("hidden"); }
 
