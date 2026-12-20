@@ -376,7 +376,7 @@ function initApp() {
 refreshBeerSelects();
 const ts = document.getElementById("batchTank"); TANKS.forEach(t => { const o = el("option", "", t.name + " (" + t.cap + ")"); o.value = t.id; ts.appendChild(o); });
 ["finFormat", "ordFormat"].forEach(id => { const s = document.getElementById(id); FORMATS.forEach(f => { const o = el("option", "", f); o.value = f; s.appendChild(o); }); });
-document.querySelectorAll(".tab-btn").forEach(b => { b.onclick = () => switchTab(b.dataset.tab); });
+document.querySelectorAll(".tab-btn").forEach(b => { b.onclick = () => { switchTab(b.dataset.tab); if (b.dataset.tab === "ricette") renderRecipes(); }; });
 document.querySelectorAll("[data-goto]").forEach(b => { b.onclick = () => switchTab(b.dataset.goto); });
 document.querySelectorAll("[data-close]").forEach(b => { b.onclick = () => closeModal(b.dataset.close); });
 document.getElementById("btnPrev7").onclick = () => { viewStartDate.setDate(viewStartDate.getDate() - 7); renderGantt(); };
