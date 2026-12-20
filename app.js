@@ -281,6 +281,12 @@ function renderGantt() {
     top.style.marginBottom = "4px";
     top.append(el("strong", "", b.beer), el("span", "badge ok", b.tank));
     const daysNow = calcDaysSince(b.start);
+        const sub = el("div", "muted", "Lotto " + (b.lot || "-") + " • Dal " + b.start + " (" + daysNow + " gg) • " + b.vol + " L • " + b.status);
+    card.append(top, sub);
+    cardsBox.appendChild(card);
+  });
+}
+
 const PACK_SPECS = [
   { key: "b33", check: "pkB33Check", qty: "pkB33Qty", lit: "pkB33Lit", litersPerUnit: 0.33, blockSize: 12, formatLabel: "Bottiglie 33 cl (Cartone 12pz)" },
   { key: "b75", check: "pkB75Check", qty: "pkB75Qty", lit: "pkB75Lit", litersPerUnit: 0.75, blockSize: 6, formatLabel: "Bottiglie 75 cl (Cartone 6pz)" },
