@@ -410,5 +410,6 @@ document.getElementById("recBeerSelect").onchange = renderRecipes;
 document.getElementById("btnAddRecipe").onclick = addRecipeBeer;
 document.getElementById("btnSaveRecipe").onclick = saveCurrentRecipe;
 loadFromCloud();
+  setTimeout(renderRecipes, 300);
 }
 initApp();
