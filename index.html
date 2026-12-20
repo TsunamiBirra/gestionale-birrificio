@@ -163,41 +163,132 @@
   </main>
 
   <!-- MODALI -->
-  <div id="batchModal" class="modal-bg hidden">
-    <div class="modal">
+    <div id="batchModal" class="modal-bg hidden">
+    <div class="modal modal-wide">
       <h3 id="batchModalTitle">Nuova Cotta</h3>
       <input type="hidden" id="batchId" />
-      <div class="field"><label>Birra</label><select id="batchBeer"></select></div>
-      <div class="grid-2-tight">
+
+      <div class="field">
+        <label>Nome Birra</label>
+        <select id="batchBeer"></select>
+        <div class="inline-add">
+          <input type="text" id="newBeerLine" placeholder="Linea (es. TSUNAMI)" class="w-med" />
+          <input type="text" id="newBeerName" placeholder="Nuova birra..." />
+          <button type="button" id="btnAddNewBeer" class="btn btn-light btn-sm">+ Nuova Birra</button>
+        </div>
+      </div>
+
+      <div class="grid-3-tight">
         <div class="field"><label>Serbatoio</label><select id="batchTank"></select></div>
         <div class="field"><label>Lotto</label><input type="text" id="batchLot" placeholder="es. L26-01" /></div>
-      </div>
-      <div class="grid-3-tight">
         <div class="field"><label>Data Inizio</label><input type="date" id="batchStart" /></div>
-        <div class="field"><label>Giorni</label><input type="number" id="batchDays" value="14" /></div>
-        <div class="field"><label>Volume (HL)</label><input type="number" step="0.5" id="batchVol" value="14" /></div>
       </div>
-      <div class="field">
-        <label>Fase</label>
-        <select id="batchStatus">
-          <option value="Fermentazione">Fermentazione</option>
-          <option value="Dry Hopping">Dry Hopping</option>
-          <option value="Maturazione">Maturazione / Cold Crash</option>
-          <option value="Pronta Confezionamento">Pronta Confezionamento</option>
-        </select>
+
+      <div class="grid-3-tight">
+        <div class="field"><label>Giorni (Auto)</label><input type="text" id="batchDays" readonly class="readonly-input" /></div>
+        <div class="field"><label>Litri Trasferiti</label><input type="number" id="batchVol" value="1400" /></div>
+        <div class="field">
+          <label>Fase</label>
+          <select id="batchStatus">
+            <option value="Fermentazione">Fermentazione</option>
+            <option value="Dry Hopping">Dry Hopping</option>
+            <option value="Maturazione">Maturazione / Cold Crash</option>
+            <option value="Pronta Confezionamento">Pronta Confezionamento</option>
+          </select>
+        </div>
       </div>
+
       <div class="field"><label>Note Tecniche</label><input type="text" id="batchNotes" placeholder="OG, FG, Temp..." /></div>
+
+      <!-- 1 & 2. DRY HOPPING / AGGIUNTA INGREDIENTE -->
+      <div class="sub-box">
+        <div class="check-row">
+          <label class="check-label"><input type="checkbox" id="dhChecked" /> 1) Dry Hopping / Aggiunta ingrediente</label>
+          <input type="date" id="dhDate" class="w-med" />
+        </div>
+        <div class="grid-2-tight mt-2">
+          <div class="field">
+            <label>2) Luppoli e Altro</label>
+            <select id="dhStatus">
+              <option value="Presenti">Presenti</option>
+              <option value="Ordinati">Ordinati</option>
+              <option value="Non Presenti">Non Presenti</option>
+            </select>
+          </div>
+          <div class="field"><label>Nota DH</label><input type="text" id="dhNotes" placeholder="Commento alfanumerico..." /></div>
+        </div>
+      </div>
+
+      <!-- 3. TRASFERIMENTO -->
+      <div class="sub-box">
+        <label class="box-title">3) Trasferimento</label>
+        <div class="check-row">
+          <label class="check-label"><input type="checkbox" id="trBtChecked" /> Brite Tank</label>
+          <input type="date" id="trBtDate" class="w-med" />
+          <label class="check-label"><input type="checkbox" id="trDirectChecked" /> Diretto</label>
+        </div>
+        <div id="btExtraFields" class="hidden mt-2">
+          <div class="grid-3-tight">
+            <div class="field"><label>Temperatura (°C)</label><input type="number" step="0.1" id="btTemp" placeholder="es. 2.0" /></div>
+            <div class="field"><label>Pressione CO<sub>2</sub> (bar)</label><input type="number" step="0.1" id="btCo2" placeholder="es. 2.4" /></div>
+            <div class="field"><label>Giorni in BT</label><input type="text" id="btDays" readonly class="readonly-input" /></div>
+          </div>
+          <div class="field"><label>Note BT</label><input type="text" id="btNotes" placeholder="Commento BT..." /></div>
+        </div>
+      </div>
+
+      <!-- 4. CONFEZIONAMENTO -->
+      <div class="sub-box">
+        <label class="box-title">4) Confezionamento Previsto / Effettivo</label>
+        <div class="pack-grid">
+          <label class="check-label"><input type="checkbox" id="pkB33Check" /> Bottiglie 33 cl</label>
+          <input type="number" id="pkB33Qty" placeholder="Pezzi" min="0" />
+          <span id="pkB33Lit" class="lit-badge">0 L</span>
+
+          <label class="check-label"><input type="checkbox" id="pkB75Check" /> Bottiglie 75 cl</label>
+          <input type="number" id="pkB75Qty" placeholder="Pezzi" min="0" />
+          <span id="pkB75Lit" class="lit-badge">0 L</span>
+
+          <label class="check-label"><input type="checkbox" id="pkCanCheck" /> Lattine 33 cl</label>
+          <input type="number" id="pkCanQty" placeholder="Pezzi" min="0" />
+          <span id="pkCanLit" class="lit-badge">0 L</span>
+
+          <label class="check-label"><input type="checkbox" id="pkK15Check" /> Fusti 15 L</label>
+          <input type="number" id="pkK15Qty" placeholder="Pezzi" min="0" />
+          <span id="pkK15Lit" class="lit-badge">0 L</span>
+
+          <label class="check-label"><input type="checkbox" id="pkK20Check" /> Fusti 20 L</label>
+          <input type="number" id="pkK20Qty" placeholder="Pezzi" min="0" />
+          <span id="pkK20Lit" class="lit-badge">0 L</span>
+
+          <label class="check-label"><input type="checkbox" id="pkK24Check" /> Fusti 24 L</label>
+          <input type="number" id="pkK24Qty" placeholder="Pezzi" min="0" />
+          <span id="pkK24Lit" class="lit-badge">0 L</span>
+
+          <label class="check-label"><input type="checkbox" id="pkK25Check" /> Fusti 25 L</label>
+          <input type="number" id="pkK25Qty" placeholder="Pezzi" min="0" />
+          <span id="pkK25Lit" class="lit-badge">0 L</span>
+
+          <label class="check-label"><input type="checkbox" id="pkK30Check" /> Fusti 30 L</label>
+          <input type="number" id="pkK30Qty" placeholder="Pezzi" min="0" />
+          <span id="pkK30Lit" class="lit-badge">0 L</span>
+        </div>
+        <div class="pack-foot">
+          <span id="packTotalLiters" class="total-lit">Totale: 0 L</span>
+          <button type="button" id="btnConfirmPackaging" class="btn btn-green">✓ Conferma Confezionamento</button>
+        </div>
+      </div>
+
       <div class="modal-foot">
         <button id="btnDeleteBatch" class="btn btn-danger hidden">Elimina</button>
         <div class="btn-group ml-auto">
           <button data-close="batchModal" class="btn btn-light">Annulla</button>
-          <button id="btnSaveBatch" class="btn btn-primary">Salva Cotta</button>
+          <button id="btnSaveBatch" class="btn btn-primary">Salva Scheda</button>
         </div>
       </div>
     </div>
   </div>
 
-  <div id="finishedModal" class="modal-bg hidden">
     <div class="modal">
       <h3>Carica Prodotto Finito</h3>
       <div class="field"><label>Birra</label><select id="finBeer"></select></div>
