@@ -244,18 +244,19 @@ b1.onclick = () => adjustRaw(i, -1); b2.onclick = () => adjustRaw(i, 1); rt.appe
 }
 async function saveRaw() { const n = document.getElementById("rawName").value.trim(); if (!n) return; appState.rawMaterials.push({ id: "r" + Date.now(), cat: document.getElementById("rawCat").value, name: n, qty: Number(document.getElementById("rawQty").value), min: Number(document.getElementById("rawMin").value) }); closeModal("rawModal"); renderAll(); await saveToCloud(); }
 async function adjustRaw(i, d) { appState.rawMaterials[i].qty = Math.max(0, appState.rawMaterials[i].qty + d); renderAll(); await saveToCloud(); }
-function buildRecipeRows(containerId, count, categoryName, savedItems = []) {
+function buildRecipeRows(containerId, count, categoryName, savedItems) {
   const box = document.getElementById(containerId);
   if (!box) return;
   box.innerHTML = "";
+  const list = Array.isArray(savedItems) ? savedItems : [];
   const options = appState.rawMaterials.filter(r => r.cat === categoryName);
 
   for (let i = 0; i < count; i++) {
     const row = el("div", "rec-row");
     const num = el("span", "rec-num", String(i + 1));
-
     const sel = el("select", "rec-ing-sel");
-    const defOpt = el("option", "", "-- Seleziona da Materie Prime (" + categoryName + ") --");
+
+    const defOpt = el("option", "", "-- Seleziona " + categoryName + " --");
     defOpt.value = "";
     sel.appendChild(defOpt);
 
@@ -265,7 +266,7 @@ function buildRecipeRows(containerId, count, categoryName, savedItems = []) {
       sel.appendChild(opt);
     });
 
-    const saved = savedItems[i] || { name: "", qty: "" };
+    const saved = list[i] || { name: "", qty: "" };
     if (saved.name && !options.some(m => m.name === saved.name)) {
       const extraOpt = el("option", "", saved.name);
       extraOpt.value = saved.name;
@@ -283,6 +284,7 @@ function buildRecipeRows(containerId, count, categoryName, savedItems = []) {
     box.appendChild(row);
   }
 }
+
 
 function renderRecipes() {
   const sel = document.getElementById("recBeerSelect");
