@@ -244,6 +244,104 @@ b1.onclick = () => adjustRaw(i, -1); b2.onclick = () => adjustRaw(i, 1); rt.appe
 }
 async function saveRaw() { const n = document.getElementById("rawName").value.trim(); if (!n) return; appState.rawMaterials.push({ id: "r" + Date.now(), cat: document.getElementById("rawCat").value, name: n, qty: Number(document.getElementById("rawQty").value), min: Number(document.getElementById("rawMin").value) }); closeModal("rawModal"); renderAll(); await saveToCloud(); }
 async function adjustRaw(i, d) { appState.rawMaterials[i].qty = Math.max(0, appState.rawMaterials[i].qty + d); renderAll(); await saveToCloud(); }
+function buildRecipeRows(containerId, count, categoryName, savedItems = []) {
+  const box = document.getElementById(containerId);
+  if (!box) return;
+  box.innerHTML = "";
+  const options = appState.rawMaterials.filter(r => r.cat === categoryName);
+
+  for (let i = 0; i < count; i++) {
+    const row = el("div", "rec-row");
+    const num = el("span", "rec-num", String(i + 1));
+    const sel = el("select", "rec-ing-sel");
+    sel.appendChild(el("option", "", "-- Seleziona " + categoryName + " --"));
+    options.forEach(m => {
+      const opt = el("option", "", m.name);
+      opt.value = m.name;
+      sel.appendChild(opt);
+    });
+
+    const saved = savedItems[i] || { name: "", qty: "" };
+    if (saved.name && !options.some(m => m.name === saved.name)) {
+      const legacyOpt = el("option", "", saved.name);
+      legacyOpt.value = saved.name;
+      sel.appendChild(legacyOpt);
+    }
+    sel.value = saved.name || "";
+
+    const qtyInp = el("input", "rec-ing-qty");
+    qtyInp.type = "number";
+    qtyInp.step = "0.01";
+    qtyInp.placeholder = "Quantità";
+    qtyInp.value = saved.qty || "";
+
+    row.append(num, sel, qtyInp);
+    box.appendChild(row);
+  }
+}
+
+function renderRecipes() {
+  const sel = document.getElementById("recBeerSelect");
+  if (!sel) return;
+  if (!appState.recipes) appState.recipes = {};
+  const beerKey = sel.value || (appState.beers[0] ? appState.beers[0].line + " - " + appState.beers[0].name : "");
+  if (beerKey && sel.value !== beerKey) sel.value = beerKey;
+
+  const rec = appState.recipes[beerKey] || { style: "", density: "", plato: "", malts: [], hops: [], yeasts: [], others: [] };
+  document.getElementById("recStyle").value = rec.style || "";
+  document.getElementById("recDensity").value = rec.density || "";
+  document.getElementById("recPlato").value = rec.plato || "";
+
+  buildRecipeRows("recMaltsList", 12, "Malto", rec.malts);
+  buildRecipeRows("recHopsList", 10, "Luppolo", rec.hops);
+  buildRecipeRows("recYeastsList", 2, "Lievito", rec.yeasts);
+  buildRecipeRows("recOthersList", 5, "Coadiuvanti", rec.others);
+}
+
+function readRecipeRows(containerId) {
+  const box = document.getElementById(containerId);
+  if (!box) return [];
+  return Array.from(box.querySelectorAll(".rec-row")).map(r => ({
+    name: r.querySelector(".rec-ing-sel").value,
+    qty: r.querySelector(".rec-ing-qty").value
+  }));
+}
+
+async function saveCurrentRecipe() {
+  const beerKey = document.getElementById("recBeerSelect").value;
+  if (!beerKey) return;
+  if (!appState.recipes) appState.recipes = {};
+  appState.recipes[beerKey] = {
+    style: document.getElementById("recStyle").value.trim(),
+    density: document.getElementById("recDensity").value,
+    plato: document.getElementById("recPlato").value,
+    malts: readRecipeRows("recMaltsList"),
+    hops: readRecipeRows("recHopsList"),
+    yeasts: readRecipeRows("recYeastsList"),
+    others: readRecipeRows("recOthersList")
+  };
+  await saveToCloud();
+}
+
+async function addRecipeBeer() {
+  const lineInput = prompt("Linea della nuova birra (es. TSUNAMI oppure FLAME):", "TSUNAMI");
+  if (lineInput === null) return;
+  const nameInput = prompt("Nome della nuova birra:");
+  if (!nameInput || !nameInput.trim()) return;
+
+  const line = (lineInput.trim() || "TSUNAMI").toUpperCase();
+  const name = nameInput.trim().toUpperCase();
+  const full = line + " - " + name;
+
+  if (!appState.beers.some(b => (b.line + " - " + b.name) === full)) {
+    appState.beers.push({ line, name, color: line === "FLAME" ? "#dc2626" : "#0284c7" });
+    refreshBeerSelects();
+  }
+  document.getElementById("recBeerSelect").value = full;
+  renderRecipes();
+  await saveToCloud();
+}
+
 function renderOrders() {
 const box = document.getElementById("ordersList"); box.innerHTML = "";
 if (!appState.orders.length) { box.appendChild(el("p", "muted", "Nessun ordine registrato.")); return; }
@@ -288,6 +386,9 @@ document.getElementById("btnOpenOrder").onclick = () => openModal("orderModal");
 document.getElementById("btnDashNewOrder").onclick = () => openModal("orderModal");
 document.getElementById("btnSaveOrder").onclick = saveOrder;
 document.getElementById("btnBackup").onclick = exportBackup;
+document.getElementById("recBeerSelect").onchange = renderRecipes;
+document.getElementById("btnAddRecipe").onclick = addRecipeBeer;
+document.getElementById("btnSaveRecipe").onclick = saveCurrentRecipe;
 loadFromCloud();
 }
 initApp();
