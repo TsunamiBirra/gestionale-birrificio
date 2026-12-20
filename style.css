@@ -236,3 +236,26 @@ input, select { width: 100%; padding: 9px 11px; border: 1px solid #cbd5e1; borde
   padding: 4px 8px !important;
   font-size: 0.78rem !important;
 }
+/* SEZIONE RICETTE */
+.rec-rows {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.rec-row {
+  display: grid;
+  grid-template-columns: 34px 1fr 115px;
+  gap: 8px;
+  align-items: center;
+}
+
+.rec-num {
+  font-size: 0.78rem;
+  font-weight: 800;
+  color: var(--muted);
+  text-align: center;
+  background: #e2e8f0;
+  padding: 6px 4px;
+  border-radius: 6px;
+}
