@@ -253,8 +253,12 @@ function buildRecipeRows(containerId, count, categoryName, savedItems = []) {
   for (let i = 0; i < count; i++) {
     const row = el("div", "rec-row");
     const num = el("span", "rec-num", String(i + 1));
+
     const sel = el("select", "rec-ing-sel");
-    sel.appendChild(el("option", "", "-- Seleziona " + categoryName + " --"));
+    const defOpt = el("option", "", "-- Seleziona da Materie Prime (" + categoryName + ") --");
+    defOpt.value = "";
+    sel.appendChild(defOpt);
+
     options.forEach(m => {
       const opt = el("option", "", m.name);
       opt.value = m.name;
@@ -263,9 +267,9 @@ function buildRecipeRows(containerId, count, categoryName, savedItems = []) {
 
     const saved = savedItems[i] || { name: "", qty: "" };
     if (saved.name && !options.some(m => m.name === saved.name)) {
-      const legacyOpt = el("option", "", saved.name);
-      legacyOpt.value = saved.name;
-      sel.appendChild(legacyOpt);
+      const extraOpt = el("option", "", saved.name);
+      extraOpt.value = saved.name;
+      sel.appendChild(extraOpt);
     }
     sel.value = saved.name || "";
 
@@ -284,6 +288,15 @@ function renderRecipes() {
   const sel = document.getElementById("recBeerSelect");
   if (!sel) return;
   if (!appState.recipes) appState.recipes = {};
+
+  if (!sel.options.length) {
+    appState.beers.forEach(b => {
+      const o = el("option", "", "[" + b.line + "] " + b.name);
+      o.value = b.line + " - " + b.name;
+      sel.appendChild(o);
+    });
+  }
+
   const beerKey = sel.value || (appState.beers[0] ? appState.beers[0].line + " - " + appState.beers[0].name : "");
   if (beerKey && sel.value !== beerKey) sel.value = beerKey;
 
