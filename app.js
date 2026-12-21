@@ -58,7 +58,7 @@ function refreshBeerSelects() {
   });
 }
 
-function renderAll() { renderDashboard(); renderGantt(); renderFinished(); renderEmpties(); renderRaw(); renderRecipes(); renderOrders(); }
+function renderAll() { renderDashboard(); renderGantt(); renderFinished(); renderEmpties(); renderRaw(); renderRecipes(); renderSupplierOrders(); renderOrders(); }
 
 function renderDashboard() {
   const kpiBox = document.getElementById("kpiGrid"); kpiBox.innerHTML = "";
@@ -423,7 +423,9 @@ async function saveCurrentRecipe() {
     yeasts: readRecipeRows("recYeastsList"),
     others: readRecipeRows("recOthersList")
   };
+  renderSupplierOrders();
   await saveToCloud();
+  alert("Ricetta salvata per " + beerKey + "!");
 }
 
 async function addRecipeBeer() {
@@ -470,8 +472,7 @@ function renderSupplierOrders() {
   sel.innerHTML = "";
 
   const savedKeys = Object.keys(appState.recipes);
-  const allKeys = appState.beers.map(b => b.line + " - " + b.name);
-  const keysToShow = savedKeys.length ? savedKeys : allKeys;
+  const keysToShow = savedKeys.length ? savedKeys : appState.beers.map(b => b.line + " - " + b.name);
 
   keysToShow.forEach(k => {
     const opt = el("option", "", k);
@@ -482,6 +483,21 @@ function renderSupplierOrders() {
   if (prev && keysToShow.includes(prev)) sel.value = prev;
   loadRecipeIntoSupplierOrder(sel.value);
 }
+
+function loadRecipeIntoSupplierOrder(beerKey) {
+  const rec = (appState.recipes && appState.recipes[beerKey]) || {
+    malts: new Array(),
+    hops: new Array(),
+    yeasts: new Array(),
+    others: new Array()
+  };
+
+  buildRecipeRows("supMaltsList", 12, "Malto", rec.malts);
+  buildRecipeRows("supHopsList", 10, "Luppolo", rec.hops);
+  buildRecipeRows("supYeastsList", 2, "Lievito", rec.yeasts);
+  buildRecipeRows("supOthersList", 5, "Coadiuvanti", rec.others);
+}
+
 
 function loadRecipeIntoSupplierOrder(beerKey) {
   const rec = (appState.recipes && appState.recipes[beerKey]) || {
