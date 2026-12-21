@@ -294,17 +294,26 @@ function renderRaw() {
 }
 
 async function saveRaw() {
-  const name = document.getElementById("rawName").value.trim();
-  if (!name) return;
-  const qtyVal = parseFloat(String(document.getElementById("rawQty").value || "0").replace(",", "."));
+  const nameInput = document.getElementById("rawName");
+  const name = nameInput ? nameInput.value.trim() : "";
+  if (!name) {
+    alert("Inserisci il nome dell'articolo.");
+    return;
+  }
+  const rawQtyEl = document.getElementById("rawQty");
+  const rawVal = rawQtyEl ? String(rawQtyEl.value).replace(",", ".") : "0";
+  const parsedQty = parseFloat(rawVal);
+  const finalQty = isNaN(parsedQty) ? 0 : Math.max(0, parsedQty);
+
   appState.rawMaterials.push({
     id: "r" + Date.now(),
     cat: document.getElementById("rawCat").value,
-    name,
-    qty: isNaN(qtyVal) ? 0 : Math.max(0, qtyVal)
+    name: name,
+    qty: finalQty
   });
-  document.getElementById("rawName").value = "";
-  document.getElementById("rawQty").value = "0.00";
+
+  if (nameInput) nameInput.value = "";
+  if (rawQtyEl) rawQtyEl.value = "0.00";
   closeModal("rawModal");
   renderAll();
   await saveToCloud();
