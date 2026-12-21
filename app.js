@@ -65,8 +65,8 @@ function renderDashboard() {
     { t: "Birra in Cantina", v: appState.batches.reduce((s, b) => s + Number(b.vol || 0), 0) + " L", s: appState.batches.length + " cotte attive" },
     { t: "Ordini in Corso", v: appState.orders.filter(o => !o.done).length, s: "Da consegnare" },
     { t: "Fusti Acciaio Fuori", v: appState.clientKegs.reduce((s, k) => s + Number(k.qty || 0), 0) + " pz", s: "Presso clienti" },
-    { t: "Allarmi Scorta", v: appState.rawMaterials.filter(r => r.qty <= r.min).length, s: "Materie prime sotto soglia" }
-  ];
+       { t: "Materie Prime", v: appState.rawMaterials.length + " voci", s: "Articoli a magazzino" }
+
   kpis.forEach(k => { const c = el("div", "kpi-card"); c.append(el("div", "kpi-title", k.t), el("div", "kpi-val", k.v), el("div", "kpi-sub", k.s)); kpiBox.appendChild(c); });
 
   const tanksBox = document.getElementById("dashTanks"); tanksBox.innerHTML = "";
