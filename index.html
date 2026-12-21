@@ -258,14 +258,15 @@
         </div>
       </div>
 
-      <!-- SOTTO-SEZIONE STORICO ORDINI -->
+          <!-- SOTTO-SEZIONE STORICO ORDINI -->
       <div class="card">
         <div class="card-head">
           <div>
             <h3>Storico Ordini</h3>
-            <p class="muted">Seleziona una riga per attivare Modifica o Cancella</p>
+            <p class="muted">Clicca su una o più righe per selezionarle e calcolare il fabbisogno cumulativo</p>
           </div>
           <div class="btn-group">
+            <button type="button" id="btnOpenSupCart" class="btn btn-primary btn-sm" disabled>🛒 Carrello (0)</button>
             <button type="button" id="btnEditSupHistory" class="btn btn-amber btn-sm" disabled>Modifica</button>
             <button type="button" id="btnDelSupHistory" class="btn btn-danger btn-sm" disabled>Cancella</button>
           </div>
@@ -274,9 +275,6 @@
       </div>
     </section>
 
-
-
-    
     <!-- 4. ORDINI CLIENTI -->
     <section id="sec-ordini" class="tab-section hidden">
       <div class="card">
@@ -492,6 +490,6 @@
   </div>
 
   <script src="https://jsdelivr.net"></script>
-  <script src="app.js?v=223"></script>
+  <script src="app.js?v=225"></script>
 </body>
 </html>
