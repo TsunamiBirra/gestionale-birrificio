@@ -363,7 +363,7 @@
     </div>
   </div>
 
-  <div id="rawModal" class="modal-bg hidden">
+   <div id="rawModal" class="modal-bg hidden">
     <div class="modal">
       <h3>Nuova Materia Prima</h3>
       <div class="field">
@@ -376,14 +376,11 @@
           <option value="Imballaggi">Imballaggi</option>
         </select>
       </div>
-      <div class="field"><label>Articolo</label><input type="text" id="rawName" placeholder="es. Malto Pilsner (kg)" /></div>
-      <div class="grid-2-tight">
-        <div class="field"><label>Quantità</label><input type="number" id="rawQty" value="100" /></div>
-        <div class="field"><label>Scorta Minima</label><input type="number" id="rawMin" value="20" /></div>
-      </div>
-      <div class="modal-foot">
+      <div class="field"><label>Articolo</label><input type="text" id="rawName" placeholder="es. Malto Pilsner, Citra..." /></div>
+      <div class="field"><label>Quantità (KG)</label><input type="number" step="0.01" id="rawQty" value="0.00" /></div>
+      <div class="btn-group mt-3">
         <button data-close="rawModal" class="btn btn-light">Annulla</button>
-        <button id="btnSaveRaw" class="btn btn-amber">Salva</button>
+        <button id="btnSaveRaw" class="btn btn-primary">Salva</button>
       </div>
     </div>
   </div>
