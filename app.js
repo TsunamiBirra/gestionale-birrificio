@@ -549,7 +549,10 @@ document.getElementById("btnSaveFinished").onclick = saveFinished;
 document.getElementById("btnAdjustEmpty").onclick = adjustEmptyStock;
 document.getElementById("btnAddKeg").onclick = addClientKeg;
 document.getElementById("btnOpenRaw").onclick = () => openModal("rawModal");
-document.getElementById("btnSaveRaw").onclick = saveRaw;
+document.addEventListener("click", function(e) {
+  if (e.target && e.target.id === "btnOpenRaw") openModal("rawModal");
+  if (e.target && e.target.id === "btnSaveRaw") saveRaw();
+});
 document.getElementById("btnOpenOrder").onclick = () => openModal("orderModal");
 document.getElementById("btnDashNewOrder").onclick = () => openModal("orderModal");
 document.getElementById("btnSaveOrder").onclick = saveOrder;
