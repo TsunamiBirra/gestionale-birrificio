@@ -16,7 +16,8 @@ const PACK_SPECS = [
   {key:"k30",check:"pkK30Check",qty:"pkK30Qty",lit:"pkK30Lit",lpu:30,blk:1,lbl:"Fusto 30 L"}
 ];
 
-let appState = { beers:[...DEFAULT_BEERS], recipes:{}, batches:[], finished:[], emptyStock:{"Fusti Acciaio 30L":20,"Fusti Acciaio 25L":15,"Fusti Acciaio 20L":25,"Fusti Acciaio 15L":10,"Fusti PET 24L":40,"Fusti PET 20L":40}, clientKegs:[], rawMaterials:[{id:"r1",cat:"Malto",name:"Malto Pilsner (kg)",qty:500}], orders:[] };
+let appState = { beers:[...DEFAULT_BEERS], recipes:{}, supplierOrders: new Array(), batches:[], finished:[], emptyStock:{"Fusti Acciaio 30L":20,"Fusti Acciaio 25L":15,"Fusti Acciaio 20L":25,"Fusti Acciaio 15L":10,"Fusti PET 24L":40,"Fusti PET 20L":40}, clientKegs:[], rawMaterials:[{id:"r1",cat:"Malto",name:"Malto Pilsner (kg)",qty:500}], orders:[] };
+let selectedSupOrderId = null;
 let viewStartDate = new Date(); viewStartDate.setDate(viewStartDate.getDate() - 4);
 
 function el(tag, cls, txt) { const n = document.createElement(tag); if (cls) n.className = cls; if (txt !== undefined) n.textContent = txt; return n; }
@@ -42,6 +43,7 @@ async function loadFromCloud() {
       appState = { ...appState, ...data.contenuto };
       if (!appState.beers || !appState.beers.length) appState.beers = [...DEFAULT_BEERS];
       if (!appState.recipes) appState.recipes = {};
+      if (!appState.supplierOrders) appState.supplierOrders = new Array();
       setBadge("● Cloud Sincronizzato", "ok");
     } else {
       appState.batches = [{id:"b1",beer:"TSUNAMI - MELLON",tank:"FV1",lot:"L01",start:new Date().toISOString().split("T")[0],vol:1400,status:"Fermentazione",notes:""}];
