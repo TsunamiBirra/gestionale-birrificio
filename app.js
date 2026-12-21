@@ -303,6 +303,8 @@ async function saveRaw() {
     name,
     qty: isNaN(qtyVal) ? 0 : Math.max(0, qtyVal)
   });
+  document.getElementById("rawName").value = "";
+  document.getElementById("rawQty").value = "0.00";
   closeModal("rawModal");
   renderAll();
   await saveToCloud();
