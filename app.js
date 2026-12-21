@@ -342,45 +342,7 @@ async function deleteRawItem(i) {
   await saveToCloud();
 }
 
-async function saveRaw() {
-  const nEl = document.getElementById("rawName");
-  const cEl = document.getElementById("rawCat");
-  const qEl = document.getElementById("rawQty");
-  const n = nEl ? nEl.value.trim() : "";
-  if (!n) return;
-  const q = parseFloat(String(qEl ? qEl.value : "0").replace(",", "."));
-  appState.rawMaterials.push({
-    id: "r" + Date.now(),
-    cat: cEl ? cEl.value : "Malto",
-    name: n,
-    qty: isNaN(q) ? 0 : Math.max(0, q)
-  });
-  if (nEl) nEl.value = "";
-  if (qEl) qEl.value = "0.00";
-  closeModal("rawModal");
-  renderAll();
-  await saveToCloud();
-}
-
-  async function saveRaw() {
-  const nEl = document.getElementById("rawName");
-  const cEl = document.getElementById("rawCat");
-  const qEl = document.getElementById("rawQty");
-  const n = nEl ? nEl.value.trim() : "";
-  if (!n) return;
-  const q = parseFloat(String(qEl ? qEl.value : "0").replace(",", "."));
-  appState.rawMaterials.push({
-    id: "r" + Date.now(),
-    cat: cEl ? cEl.value : "Malto",
-    name: n,
-    qty: isNaN(q) ? 0 : Math.max(0, q)
-  });
-  if (nEl) nEl.value = "";
-  if (qEl) qEl.value = "0.00";
-  closeModal("rawModal");
-  renderAll();
-  await saveToCloud();
-}
+async function saveRaw()
 
 function renderRecipes() {
 
