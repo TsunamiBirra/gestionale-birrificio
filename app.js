@@ -527,6 +527,7 @@ function renderSupplierHistory() {
   const box = document.getElementById("supHistoryList");
   if (!box) return;
   box.innerHTML = "";
+  if (!Array.isArray(appState.supplierOrders)) appState.supplierOrders = new Array();
   if (!Array.isArray(selectedSupOrderIds)) selectedSupOrderIds = new Array();
   selectedSupOrderIds = selectedSupOrderIds.filter(id => appState.supplierOrders.some(x => x.id === id));
 
