@@ -342,80 +342,65 @@ async function deleteRawItem(i) {
   await saveToCloud();
 }
 
-async function saveRaw()
-
-function renderRecipes() {
-
-function renderRecipes() {
-  const sel = document.getElementById("recBeerSelect");
-  if (!sel) return;
-  if (!appState.recipes) appState.recipes = {};
-
-  if (!sel.options.length) {
-    appState.beers.forEach(b => {
-      const o = el("option", "", "[" + b.line + "] " + b.name);
-      o.value = b.line + " - " + b.name;
-      sel.appendChild(o);
-    });
-  }
-
-  const beerKey = sel.value || (appState.beers[0] ? appState.beers[0].line + " - " + appState.beers[0].name : "");
-  if (beerKey && sel.value !== beerKey) sel.value = beerKey;
-
-  const rec = appState.recipes[beerKey] || { style: "", density: "", plato: "", malts: new Array(), hops: new Array(), yeasts: new Array(), others: new Array() };
-  document.getElementById("recStyle").value = rec.style || "";
-  document.getElementById("recDensity").value = rec.density || "";
-  document.getElementById("recPlato").value = rec.plato || "";
-
-  buildRecipeRows("recMaltsList", 12, "Malto", rec.malts);
-  buildRecipeRows("recHopsList", 10, "Luppolo", rec.hops);
-  buildRecipeRows("recYeastsList", 2, "Lievito", rec.yeasts);
-  buildRecipeRows("recOthersList", 5, "Coadiuvanti", rec.others);
+async function saveRaw() {
+  const nEl = document.getElementById("rawName");
+  const cEl = document.getElementById("rawCat");
+  const qEl = document.getElementById("rawQty");
+  const n = nEl ? nEl.value.trim() : "";
+  if (!n) return;
+  const q = parseFloat(String(qEl ? qEl.value : "0").replace(",", "."));
+  appState.rawMaterials.push({
+    id: "r" + Date.now(),
+    cat: cEl ? cEl.value : "Malto",
+    name: n,
+    qty: isNaN(q) ? 0 : Math.max(0, q)
+  });
+  if (nEl) nEl.value = "";
+  if (qEl) qEl.value = "0.00";
+  closeModal("rawModal");
+  renderAll();
+  await saveToCloud();
 }
-function readRecipeRows(containerId) {
+
+function buildRecipeRows(containerId, count, categoryName, savedItems) {
   const box = document.getElementById(containerId);
-  if (!box) return [];
-  return Array.from(box.querySelectorAll(".rec-row")).map(r => ({
-    name: r.querySelector(".rec-ing-sel").value,
-    qty: r.querySelector(".rec-ing-qty").value
-  }));
-}
+  if (!box) return;
+  box.innerHTML = "";
+  const list = Array.isArray(savedItems) ? savedItems : new Array();
+  const options = appState.rawMaterials.filter(r => r.cat === categoryName);
 
-async function saveCurrentRecipe() {
-  const beerKey = document.getElementById("recBeerSelect").value;
-  if (!beerKey) return;
-  if (!appState.recipes) appState.recipes = {};
-  appState.recipes[beerKey] = {
-    style: document.getElementById("recStyle").value.trim(),
-    density: document.getElementById("recDensity").value,
-    plato: document.getElementById("recPlato").value,
-    malts: readRecipeRows("recMaltsList"),
-    hops: readRecipeRows("recHopsList"),
-    yeasts: readRecipeRows("recYeastsList"),
-    others: readRecipeRows("recOthersList")
-  };
-  renderSupplierOrders();
-  await saveToCloud();
-  alert("Ricetta salvata per " + beerKey + "!");
-}
+  for (let i = 0; i < count; i++) {
+    const row = el("div", "rec-row");
+    const num = el("span", "rec-num", String(i + 1));
+    const sel = el("select", "rec-ing-sel");
 
-async function addRecipeBeer() {
-  const lineInput = prompt("Linea della nuova birra (es. TSUNAMI oppure FLAME):", "TSUNAMI");
-  if (lineInput === null) return;
-  const nameInput = prompt("Nome della nuova birra:");
-  if (!nameInput || !nameInput.trim()) return;
+    const defOpt = el("option", "", "-- Seleziona " + categoryName + " --");
+    defOpt.value = "";
+    sel.appendChild(defOpt);
 
-  const line = (lineInput.trim() || "TSUNAMI").toUpperCase();
-  const name = nameInput.trim().toUpperCase();
-  const full = line + " - " + name;
+    options.forEach(m => {
+      const opt = el("option", "", m.name);
+      opt.value = m.name;
+      sel.appendChild(opt);
+    });
 
-  if (!appState.beers.some(b => (b.line + " - " + b.name) === full)) {
-    appState.beers.push({ line, name, color: line === "FLAME" ? "#dc2626" : "#0284c7" });
-    refreshBeerSelects();
+    const saved = (list.length > i && list[i]) ? list[i] : { name: "", qty: "" };
+    if (saved.name && !options.some(m => m.name === saved.name)) {
+      const extraOpt = el("option", "", saved.name);
+      extraOpt.value = saved.name;
+      sel.appendChild(extraOpt);
+    }
+    sel.value = saved.name || "";
+
+    const qtyInp = el("input", "rec-ing-qty");
+    qtyInp.type = "number";
+    qtyInp.step = "0.01";
+    qtyInp.placeholder = "Quantità";
+    qtyInp.value = saved.qty || "";
+
+    row.append(num, sel, qtyInp);
+    box.appendChild(row);
   }
-  document.getElementById("recBeerSelect").value = full;
-  renderRecipes();
-  await saveToCloud();
 }
 
 function renderOrders() {
