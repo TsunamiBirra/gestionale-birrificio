@@ -468,8 +468,10 @@ function checkShortagesForItems(itemsList) {
 async function saveSupplierOrder() {
   const beerKey = document.getElementById("supBeerSelect").value;
   if (!beerKey) return;
-  const lotVal = document.getElementById("supLot").value.trim();
-  const editId = document.getElementById("supEditOrderId").value;
+  const lotEl = document.getElementById("supLot");
+  const editEl = document.getElementById("supEditOrderId");
+  const lotVal = lotEl ? lotEl.value.trim() : "";
+  const editId = editEl ? editEl.value : "";
   if (!appState.supplierOrders) appState.supplierOrders = new Array();
 
   const record = {
@@ -484,12 +486,6 @@ async function saveSupplierOrder() {
     others: readRecipeRows("supOthersList")
   };
 
-  const shortages = checkShortagesForItems(getOrderIngredientsList(record)).filter(x => x.missing > 0);
-  if (shortages.length > 0) {
-    const lines = shortages.map(s => "• " + s.name + " (" + s.cat + "): richiesti " + s.needed.toFixed(2) + " kg, disponibili " + s.available.toFixed(2) + " kg -> MANCANO " + s.missing.toFixed(2) + " kg");
-    alert("⚠️ ATTENZIONE GIACENZE INSUFFICIENTI PER " + beerKey + ":\n\n" + lines.join("\n"));
-  }
-
   if (editId) {
     const idx = appState.supplierOrders.findIndex(x => x.id === editId);
     if (idx >= 0) {
@@ -501,18 +497,31 @@ async function saveSupplierOrder() {
     appState.supplierOrders.unshift(record);
   }
 
-  resetSupplierEditor();
   renderSupplierHistory();
   await saveToCloud();
+
+  const shortages = checkShortagesForItems(getOrderIngredientsList(record)).filter(x => x.missing > 0);
+  if (shortages.length > 0) {
+    const lines = shortages.map(s => "• " + s.name + " (" + s.cat + "): richiesti " + s.needed.toFixed(2) + " kg, disponibili " + s.available.toFixed(2) + " kg -> MANCANO " + s.missing.toFixed(2) + " kg");
+    alert("⚠️ ATTENZIONE GIACENZE INSUFFICIENTI PER " + beerKey + ":\n\n" + lines.join("\n"));
+  }
+
+  resetSupplierEditor();
 }
 
 function resetSupplierEditor() {
-  document.getElementById("supEditOrderId").value = "";
-  document.getElementById("supLot").value = "";
-  document.getElementById("btnCancelSupEdit").classList.add("hidden");
-  document.getElementById("btnSaveSupOrder").textContent = "Salva ricetta per Ordine";
-  loadRecipeIntoSupplierOrder(document.getElementById("supBeerSelect").value);
+  const editEl = document.getElementById("supEditOrderId");
+  if (editEl) editEl.value = "";
+  const lotEl = document.getElementById("supLot");
+  if (lotEl) lotEl.value = "";
+  const btnCancel = document.getElementById("btnCancelSupEdit");
+  if (btnCancel) btnCancel.classList.add("hidden");
+  const btnSave = document.getElementById("btnSaveSupOrder");
+  if (btnSave) btnSave.textContent = "Salva ricetta per Ordine";
+  const sel = document.getElementById("supBeerSelect");
+  if (sel) loadRecipeIntoSupplierOrder(sel.value);
 }
+
 
 function renderSupplierHistory() {
   const box = document.getElementById("supHistoryList");
