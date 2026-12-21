@@ -472,7 +472,29 @@
     </div>
   </div>
 
-    <script src="app.js?v=210"></script>
+  <!-- MODALE CARRELLO RIASSUNTIVO FORNITORI -->
+  <div id="supCartModal" class="modal-bg hidden">
+    <div class="modal modal-lg">
+      <div class="card-head">
+        <div>
+          <h3>🛒 Carrello Riassuntivo &amp; Analisi Giacenze</h3>
+          <p id="supCartSubtitle" class="muted">Incrocio tra ordini selezionati e disponibilità reale in magazzino</p>
+        </div>
+      </div>
+
+      <div id="supCartSummaryList"></div>
+
+      <div class="btn-group mt-3">
+        <button type="button" data-close="supCartModal" class="btn btn-light">Chiudi</button>
+        <button type="button" id="btnSupCheckoutPdf" class="btn btn-green">✓ Check-out &amp; Genera PDF Carenze</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="app.js?v=220"></script>
+
+  
+    <script src="app.js?v=220"></script>
   <script>
     window.addEventListener("DOMContentLoaded", function() {
       setTimeout(function() {
