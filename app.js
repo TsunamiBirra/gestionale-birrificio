@@ -17,7 +17,7 @@ const PACK_SPECS = [
 ];
 
 let appState = { beers:[...DEFAULT_BEERS], recipes:{}, supplierOrders: new Array(), batches:[], finished:[], emptyStock:{"Fusti Acciaio 30L":20,"Fusti Acciaio 25L":15,"Fusti Acciaio 20L":25,"Fusti Acciaio 15L":10,"Fusti PET 24L":40,"Fusti PET 20L":40}, clientKegs:[], rawMaterials:[{id:"r1",cat:"Malto",name:"Malto Pilsner (kg)",qty:500}], orders:[] };
-let selectedSupOrderId = null;
+let selectedSupOrderIds = new Array();
 let viewStartDate = new Date(); viewStartDate.setDate(viewStartDate.getDate() - 4);
 
 function el(tag, cls, txt) { const n = document.createElement(tag); if (cls) n.className = cls; if (txt !== undefined) n.textContent = txt; return n; }
