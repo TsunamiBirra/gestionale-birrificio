@@ -244,16 +244,41 @@ async function returnClientKeg(i) { const k = appState.clientKegs[i]; appState.e
 function renderRaw() {
   const box = document.getElementById("rawList");
   box.innerHTML = "";
+
+  if (!appState.rawMaterials.length) {
+    box.appendChild(el("p", "muted", "Nessuna materia prima registrata."));
+    return;
+  }
+
+  const head = el("div", "raw-head");
+  const headRight = el("div", "raw-kg-wrap");
+  const kgTitle = el("span", "", "KG");
+  kgTitle.style.width = "95px";
+  kgTitle.style.textAlign = "right";
+  const actionsSpacer = el("span", "", "Azioni");
+  actionsSpacer.style.width = "215px";
+  actionsSpacer.style.textAlign = "right";
+  headRight.append(kgTitle, actionsSpacer);
+  head.append(el("span", "", "Materia Prima & Categoria"), headRight);
+  box.appendChild(head);
+
   appState.rawMaterials.forEach((r, i) => {
-    const row = el("div", "row-item" + (r.qty <= r.min ? " row-low" : ""));
+    const row = el("div", "row-item");
     const l = el("div", "");
-    l.append(el("strong", "", r.name), el("span", "muted", " (" + r.cat + " • Min: " + r.min + ")"));
+    l.append(el("strong", "", r.name), el("span", "muted", " (" + r.cat + ")"));
 
     const rt = el("div", "btn-group");
-    const b1 = el("button", "btn btn-light btn-sm", "-1");
-    b1.onclick = () => adjustRaw(i, -1);
-    const b2 = el("button", "btn btn-light btn-sm", "+1");
-    b2.onclick = () => adjustRaw(i, 1);
+    const kgInput = el("input", "raw-kg-input");
+    kgInput.type = "number";
+    kgInput.step = "0.01";
+    kgInput.min = "0";
+    kgInput.value = Number(r.qty || 0).toFixed(2);
+    kgInput.onchange = async () => {
+      const val = parseFloat(kgInput.value.replace(",", "."));
+      appState.rawMaterials[i].qty = isNaN(val) ? 0 : Math.max(0, val);
+      kgInput.value = appState.rawMaterials[i].qty.toFixed(2);
+      await saveToCloud();
+    };
 
     const bEdit = el("button", "btn btn-amber btn-sm", "Modifica Elemento");
     bEdit.onclick = () => editRawItem(i);
@@ -261,10 +286,25 @@ function renderRaw() {
     const bDel = el("button", "btn btn-danger btn-sm", "Cancella elemento");
     bDel.onclick = () => deleteRawItem(i);
 
-    rt.append(el("strong", "", String(r.qty)), b1, b2, bEdit, bDel);
+    rt.append(kgInput, bEdit, bDel);
     row.append(l, rt);
     box.appendChild(row);
   });
+}
+
+async function saveRaw() {
+  const name = document.getElementById("rawName").value.trim();
+  if (!name) return;
+  const qtyVal = parseFloat(String(document.getElementById("rawQty").value || "0").replace(",", "."));
+  appState.rawMaterials.push({
+    id: "r" + Date.now(),
+    cat: document.getElementById("rawCat").value,
+    name,
+    qty: isNaN(qtyVal) ? 0 : Math.max(0, qtyVal)
+  });
+  closeModal("rawModal");
+  renderAll();
+  await saveToCloud();
 }
 
 async function editRawItem(i) {
@@ -275,11 +315,6 @@ async function editRawItem(i) {
   const newCat = prompt("Categoria (Malto, Luppolo, Lievito, Coadiuvanti, Imballaggi):", item.cat);
   if (newCat !== null && newCat.trim()) {
     item.cat = newCat.trim();
-  }
-
-  const newMin = prompt("Scorta minima:", item.min);
-  if (newMin !== null && newMin.trim() !== "" && !isNaN(Number(newMin))) {
-    item.min = Number(newMin);
   }
 
   item.name = newName.trim();
@@ -294,6 +329,7 @@ async function deleteRawItem(i) {
   renderAll();
   await saveToCloud();
 }
+
 
 async function saveRaw() { const n = document.getElementById("rawName").value.trim(); if (!n) return; appState.rawMaterials.push({ id: "r" + Date.now(), cat: document.getElementById("rawCat").value, name: n, qty: Number(document.getElementById("rawQty").value), min: Number(document.getElementById("rawMin").value) }); closeModal("rawModal"); renderAll(); await saveToCloud(); }
 async function adjustRaw(i, d) { appState.rawMaterials[i].qty = Math.max(0, appState.rawMaterials[i].qty + d); renderAll(); await saveToCloud(); }
