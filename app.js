@@ -342,30 +342,25 @@ async function deleteRawItem(i) {
   await saveToCloud();
 }
 
-
-async function saveRaw() { const n = document.getElementById("rawName").value.trim(); if (!n) return; appState.rawMaterials.push({ id: "r" + Date.now(), cat: document.getElementById("rawCat").value, name: n, qty: Number(document.getElementById("rawQty").value), min: Number(document.getElementById("rawMin").value) }); closeModal("rawModal"); renderAll(); await saveToCloud(); }
-async function adjustRaw(i, d) { appState.rawMaterials[i].qty = Math.max(0, appState.rawMaterials[i].qty + d); renderAll(); await saveToCloud(); }
-function buildRecipeRows(containerId, count, categoryName, savedItems) {
-  const box = document.getElementById(containerId);
-  if (!box) return;
-  box.innerHTML = "";
-  const list = Array.isArray(savedItems) ? savedItems : [];
-  const options = appState.rawMaterials.filter(r => r.cat === categoryName);
-
-  for (let i = 0; i < count; i++) {
-    const row = el("div", "rec-row");
-    const num = el("span", "rec-num", String(i + 1));
-    const sel = el("select", "rec-ing-sel");
-
-    const defOpt = el("option", "", "-- Seleziona " + categoryName + " --");
-    defOpt.value = "";
-    sel.appendChild(defOpt);
-
-    options.forEach(m => {
-      const opt = el("option", "", m.name);
-      opt.value = m.name;
-      sel.appendChild(opt);
-    });
+async function saveRaw() {
+  const nEl = document.getElementById("rawName");
+  const cEl = document.getElementById("rawCat");
+  const qEl = document.getElementById("rawQty");
+  const n = nEl ? nEl.value.trim() : "";
+  if (!n) return;
+  const q = parseFloat(String(qEl ? qEl.value : "0").replace(",", "."));
+  appState.rawMaterials.push({
+    id: "r" + Date.now(),
+    cat: cEl ? cEl.value : "Malto",
+    name: n,
+    qty: isNaN(q) ? 0 : Math.max(0, q)
+  });
+  if (nEl) nEl.value = "";
+  if (qEl) qEl.value = "0.00";
+  closeModal("rawModal");
+  renderAll();
+  await saveToCloud();
+}
 
     const saved = (list.length > i && list[i]) ? list[i] : { name: "", qty: "" };
     if (saved.name && !options.some(m => m.name === saved.name)) {
