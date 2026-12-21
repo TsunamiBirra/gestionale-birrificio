@@ -28,6 +28,7 @@ function switchTab(t) {
   document.getElementById("sec-" + t).classList.remove("hidden");
   document.querySelector('[data-tab="' + t + '"]').classList.add("active");
   if (t === "ricette" && typeof renderRecipes === "function") renderRecipes();
+  if (t === "ordini-fornitori" && typeof renderSupplierOrders === "function") renderSupplierOrders();
 }
 
 function openModal(id) { document.getElementById(id).classList.remove("hidden"); }
@@ -459,6 +460,44 @@ async function saveOrder() { const c = document.getElementById("ordClient").valu
 async function completeOrder(i) { const o = appState.orders[i]; o.done = true; const fin = appState.finished.find(x => x.beer === o.beer && x.format.includes(o.format.split(" (")[0])); if (fin) fin.qty = Math.max(0, fin.qty - o.qty); if (o.format.includes("Fusto Acciaio")) appState.clientKegs.push({ client: o.client, format: o.format.replace("Fusto ", "").replace(" L", "L"), qty: o.qty }); renderAll(); await saveToCloud(); }
 async function deleteOrder(i) { appState.orders.splice(i, 1); renderAll(); await saveToCloud(); }
 function exportBackup() { const a = document.createElement("a"); a.href = URL.createObjectURL(new Blob([JSON.stringify(appState, null, 2)], { type: "application/json" })); a.download = "backup-birrificio-tsunami.json"; a.click(); }
+
+function renderSupplierOrders() {
+  const sel = document.getElementById("supBeerSelect");
+  if (!sel) return;
+  if (!appState.recipes) appState.recipes = {};
+
+  const prev = sel.value;
+  sel.innerHTML = "";
+
+  const savedKeys = Object.keys(appState.recipes);
+  const allKeys = appState.beers.map(b => b.line + " - " + b.name);
+  const keysToShow = savedKeys.length ? savedKeys : allKeys;
+
+  keysToShow.forEach(k => {
+    const opt = el("option", "", k);
+    opt.value = k;
+    sel.appendChild(opt);
+  });
+
+  if (prev && keysToShow.includes(prev)) sel.value = prev;
+  loadRecipeIntoSupplierOrder(sel.value);
+}
+
+function loadRecipeIntoSupplierOrder(beerKey) {
+  const rec = (appState.recipes && appState.recipes[beerKey]) || {
+    malts: [],
+    hops: [],
+    yeasts: [],
+    others: []
+  };
+
+  buildRecipeRows("supMaltsList", 12, "Malto", rec.malts);
+  buildRecipeRows("supHopsList", 10, "Luppolo", rec.hops);
+  buildRecipeRows("supYeastsList", 2, "Lievito", rec.yeasts);
+  buildRecipeRows("supOthersList", 5, "Coadiuvanti", rec.others);
+}
+
+
 function initApp() {
 refreshBeerSelects();
 const ts = document.getElementById("batchTank"); TANKS.forEach(t => { const o = el("option", "", t.name + " (" + t.cap + ")"); o.value = t.id; ts.appendChild(o); });
@@ -491,6 +530,8 @@ document.getElementById("btnBackup").onclick = exportBackup;
 document.getElementById("recBeerSelect").onchange = renderRecipes;
 document.getElementById("btnAddRecipe").onclick = addRecipeBeer;
 document.getElementById("btnSaveRecipe").onclick = saveCurrentRecipe;
+document.getElementById("supBeerSelect").onchange = e => loadRecipeIntoSupplierOrder(e.target.value);
+
 loadFromCloud();
   setTimeout(renderRecipes, 300);
 }
