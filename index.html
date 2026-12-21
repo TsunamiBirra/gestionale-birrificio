@@ -207,18 +207,52 @@
 </div>
     </section>
 
-        <!-- 3C. ORDINI FORNITORI -->
+            <!-- 3C. ORDINI FORNITORI -->
     <section id="sec-ordini-fornitori" class="tab-section hidden">
       <div class="card">
         <div class="card-head">
           <div>
             <h2>Ordini Mensili Fornitori</h2>
-            <p class="muted">Pianificazione e gestione ordini materie prime e materiali</p>
+            <p class="muted">Importa la distinta base da Ricette, adatta gli ingredienti e assegna il Lotto</p>
           </div>
         </div>
-        <div id="supplierOrdersArea"></div>
+
+        <div class="grid-2-tight mb-3">
+          <div class="field">
+            <label>Importa Birra</label>
+            <select id="supBeerSelect"></select>
+          </div>
+          <div class="field">
+            <label>Lotto</label>
+            <input type="text" id="supLot" maxlength="10" placeholder="es. 010-011/26" />
+          </div>
+        </div>
+
+        <div id="supIngredientsArea">
+          <div class="sub-box">
+            <label class="box-title">Malti e Cereali</label>
+            <div id="supMaltsList" class="rec-rows"></div>
+          </div>
+
+          <div class="sub-box">
+            <label class="box-title">Luppoli</label>
+            <div id="supHopsList" class="rec-rows"></div>
+          </div>
+
+          <div class="grid-2">
+            <div class="sub-box">
+              <label class="box-title">Lievito</label>
+              <div id="supYeastsList" class="rec-rows"></div>
+            </div>
+            <div class="sub-box">
+              <label class="box-title">Altro</label>
+              <div id="supOthersList" class="rec-rows"></div>
+            </div>
+          </div>
+        </div>
       </div>
     </section>
+
 
     
     <!-- 4. ORDINI CLIENTI -->
