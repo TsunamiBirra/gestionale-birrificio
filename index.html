@@ -30,7 +30,8 @@
         <button data-tab="finito" class="tab-btn">📦 Prodotto Finito & Vuoti</button>
         <button data-tab="materie" class="tab-btn">🌾 Materie Prime</button>
         <button data-tab="ricette" class="tab-btn">📋 Ricette</button>
-        <button data-tab="ordini" class="tab-btn">🚚 Ordini Clienti</button>
+        <button data-tab="ordini-fornitori" class="tab-btn">📦 Ordini</button>
+        <button data-tab="ordini" class="tab-btn">🚚 Clienti</button>
       </div>
     </nav>
   </header>
@@ -206,13 +207,26 @@
 </div>
     </section>
 
+        <!-- 3C. ORDINI FORNITORI -->
+    <section id="sec-ordini-fornitori" class="tab-section hidden">
+      <div class="card">
+        <div class="card-head">
+          <div>
+            <h2>Ordini Mensili Fornitori</h2>
+            <p class="muted">Pianificazione e gestione ordini materie prime e materiali</p>
+          </div>
+        </div>
+        <div id="supplierOrdersArea"></div>
+      </div>
+    </section>
+
     
     <!-- 4. ORDINI CLIENTI -->
     <section id="sec-ordini" class="tab-section hidden">
       <div class="card">
         <div class="card-head">
           <div>
-            <h2>Ordini Clienti & Consegne</h2>
+           <h2>Clienti &amp; Consegne</h2>
             <p class="muted">Segna consegnato per scaricare il prodotto finito e tracciare i fusti acciaio</p>
           </div>
           <button id="btnOpenOrder" class="btn btn-indigo">+ Nuovo Ordine</button>
