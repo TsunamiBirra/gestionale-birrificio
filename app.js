@@ -362,24 +362,27 @@ async function saveRaw() {
   await saveToCloud();
 }
 
-    const saved = (list.length > i && list[i]) ? list[i] : { name: "", qty: "" };
-    if (saved.name && !options.some(m => m.name === saved.name)) {
-      const extraOpt = el("option", "", saved.name);
-      extraOpt.value = saved.name;
-      sel.appendChild(extraOpt);
-    }
-    sel.value = saved.name || "";
-
-    const qtyInp = el("input", "rec-ing-qty");
-    qtyInp.type = "number";
-    qtyInp.step = "0.01";
-    qtyInp.placeholder = "Quantità";
-    qtyInp.value = saved.qty || "";
-
-    row.append(num, sel, qtyInp);
-    box.appendChild(row);
-  }
+  async function saveRaw() {
+  const nEl = document.getElementById("rawName");
+  const cEl = document.getElementById("rawCat");
+  const qEl = document.getElementById("rawQty");
+  const n = nEl ? nEl.value.trim() : "";
+  if (!n) return;
+  const q = parseFloat(String(qEl ? qEl.value : "0").replace(",", "."));
+  appState.rawMaterials.push({
+    id: "r" + Date.now(),
+    cat: cEl ? cEl.value : "Malto",
+    name: n,
+    qty: isNaN(q) ? 0 : Math.max(0, q)
+  });
+  if (nEl) nEl.value = "";
+  if (qEl) qEl.value = "0.00";
+  closeModal("rawModal");
+  renderAll();
+  await saveToCloud();
 }
+
+function renderRecipes() {
 
 function renderRecipes() {
   const sel = document.getElementById("recBeerSelect");
