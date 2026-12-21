@@ -329,3 +329,41 @@ button:disabled {
   opacity: 0.45;
   cursor: not-allowed;
 }
+
+/* CARRELLO RIASSUNTIVO FORNITORI */
+.cart-table-head,
+.cart-table-row {
+  display: grid;
+  grid-template-columns: 1fr 95px 95px 105px;
+  gap: 8px;
+  align-items: center;
+  padding: 9px 12px;
+  border-radius: 8px;
+  font-size: 0.86rem;
+}
+
+.cart-table-head {
+  font-size: 0.74rem;
+  font-weight: 800;
+  text-transform: uppercase;
+  color: var(--muted);
+  border-bottom: 1px solid var(--border);
+  margin-bottom: 6px;
+}
+
+.cart-table-row {
+  border: 1px solid var(--border);
+  margin-bottom: 6px;
+  background: #ffffff;
+}
+
+.cart-table-row.row-shortage {
+  background: #ffe4e6;
+  border-color: #fda4af;
+  color: #881337;
+}
+
+.num-right {
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+}
