@@ -636,44 +636,47 @@ async function checkoutSupplierCartAndPrintPdf() {
 
   const shortages = checkShortagesForItems(combinedItems).filter(x => x.missing > 0);
   if (!shortages.length) {
-alert("Tutte le materie prime richieste sono già disponibili in magazzino! Nessuna carenza da ordinare.");
-} else {
-const todayStr = new Date().toLocaleDateString("it-IT");
-const lotsInfo = selectedOrders.map(o => o.beer + " (Lotto: " + o.lot + ")").join(" • ");
-const rowsHtml = shortages.map(s =>
-"" + s.cat + "" +
-"" + s.name + "" +
-"" + s.needed.toFixed(2) + " kg" +
-"" + s.available.toFixed(2) + " kg" +
-"" + s.missing.toFixed(2) + " kg"
-).join("");
-const printWin = window.open("", "_blank");
-if (printWin) {
-printWin.document.write(
-"Ordine Fornitore - Birrificio Tsunami" +
-"" +
-"BIRRIFICIO TSUNAMI — Ordine Materie Prime Carenti" +
-"Data: " + todayStr + "
-Riferimento Cotti: " + lotsInfo + "" +
-"" +
-"" +
-"Categoria" +
-"Materia Prima" +
-"Fabbisogno" +
-"In Magazzino" +
-"Da Ordinare" +
-"" + rowsHtml + "" +
-"window.onload=function(){window.print();};"
-);
-printWin.document.close();
+    alert("Tutte le materie prime richieste sono già disponibili in magazzino!");
+  } else {
+    const todayStr = new Date().toLocaleDateString("it-IT");
+    const lotsInfo = selectedOrders.map(o => o.beer + " (" + o.lot + ")").join(" | ");
+    const rowsHtml = shortages.map(s =>
+      "<tr><td style='padding:8px;border:1px solid #cbd5e1;'>" + s.cat + "</td>" +
+      "<td style='padding:8px;border:1px solid #cbd5e1;font-weight:bold;'>" + s.name + "</td>" +
+      "<td style='padding:8px;border:1px solid #cbd5e1;text-align:right;'>" + s.needed.toFixed(2) + " kg</td>" +
+      "<td style='padding:8px;border:1px solid #cbd5e1;text-align:right;'>" + s.available.toFixed(2) + " kg</td>" +
+      "<td style='padding:8px;border:1px solid #cbd5e1;text-align:right;font-weight:bold;color:#b91c1c;'>" + s.missing.toFixed(2) + " kg</td></tr>"
+    ).join("");
+
+    const win = window.open("", "_blank");
+    if (win) {
+      win.document.write(
+        "<!DOCTYPE html><html><head><meta charset='UTF-8'><title>Ordine Fornitore</title></head>" +
+        "<body style='font-family:sans-serif;padding:24px;'>" +
+        "<h2>BIRRIFICIO TSUNAMI - Ordine Materie Prime Carenti</h2>" +
+        "<p><strong>Data:</strong> " + todayStr + "<br><strong>Cotti:</strong> " + lotsInfo + "</p>" +
+        "<table style='width:100%;border-collapse:collapse;margin-top:16px;'>" +
+        "<thead><tr style='background:#f1f5f9;'>" +
+        "<th style='padding:8px;border:1px solid #cbd5e1;text-align:left;'>Categoria</th>" +
+        "<th style='padding:8px;border:1px solid #cbd5e1;text-align:left;'>Materia Prima</th>" +
+        "<th style='padding:8px;border:1px solid #cbd5e1;text-align:right;'>Fabbisogno</th>" +
+        "<th style='padding:8px;border:1px solid #cbd5e1;text-align:right;'>In Magazzino</th>" +
+        "<th style='padding:8px;border:1px solid #cbd5e1;text-align:right;'>Da Ordinare</th>" +
+        "</tr></thead><tbody>" + rowsHtml + "</tbody></table></body></html>"
+      );
+      win.document.close();
+      win.focus();
+      setTimeout(() => win.print(), 250);
+    }
+  }
+
+  appState.supplierOrders.forEach(ord => { if (selectedSupOrderIds.includes(ord.id)) ord.archived = true; });
+  selectedSupOrderIds = new Array();
+  closeModal("supCartModal");
+  renderSupplierHistory();
+  await saveToCloud();
 }
-}
-appState.supplierOrders.forEach(ord => { if (selectedSupOrderIds.includes(ord.id)) ord.archived = true; });
-selectedSupOrderIds = new Array();
-closeModal("supCartModal");
-renderSupplierHistory();
-await saveToCloud();
-}
+
 function renderOrders() {
 const box = document.getElementById("ordersList"); if (!box) return; box.innerHTML = "";
 if (!appState.orders.length) { box.appendChild(el("p", "muted", "Nessun ordine registrato.")); return; }
