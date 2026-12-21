@@ -207,7 +207,7 @@
 </div>
     </section>
 
-            <!-- 3C. ORDINI FORNITORI -->
+                <!-- 3C. ORDINI FORNITORI -->
     <section id="sec-ordini-fornitori" class="tab-section hidden">
       <div class="card">
         <div class="card-head">
@@ -215,7 +215,13 @@
             <h2>Ordini Mensili Fornitori</h2>
             <p class="muted">Importa la distinta base da Ricette, adatta gli ingredienti e assegna il Lotto</p>
           </div>
+          <div class="btn-group">
+            <button type="button" id="btnCancelSupEdit" class="btn btn-light hidden">Annulla Modifica</button>
+            <button type="button" id="btnSaveSupOrder" class="btn btn-primary">Salva ricetta per Ordine</button>
+          </div>
         </div>
+
+        <input type="hidden" id="supEditOrderId" value="" />
 
         <div class="grid-2-tight mb-3">
           <div class="field">
@@ -251,7 +257,23 @@
           </div>
         </div>
       </div>
+
+      <!-- SOTTO-SEZIONE STORICO ORDINI -->
+      <div class="card">
+        <div class="card-head">
+          <div>
+            <h3>Storico Ordini</h3>
+            <p class="muted">Seleziona una riga per attivare Modifica o Cancella</p>
+          </div>
+          <div class="btn-group">
+            <button type="button" id="btnEditSupHistory" class="btn btn-amber btn-sm" disabled>Modifica</button>
+            <button type="button" id="btnDelSupHistory" class="btn btn-danger btn-sm" disabled>Cancella</button>
+          </div>
+        </div>
+        <div id="supHistoryList"></div>
+      </div>
     </section>
+
 
 
     
