@@ -368,20 +368,32 @@ button:disabled {
   font-variant-numeric: tabular-nums;
 }
 
-/* CARRELLO: finestra più larga, barra di scorrimento e bottoni sempre visibili */
+/* CARRELLO: finestra contenuta nello schermo e lista interna scorrevole */
+.modal-bg {
+  overflow-y: auto;
+}
+
 .modal-lg {
   max-width: 720px;
-  max-height: 85vh;
+  max-height: 88vh;
   display: flex;
   flex-direction: column;
+  overflow: hidden;
+}
+
+.modal-lg .card-head,
+.modal-lg .btn-group {
+  flex-shrink: 0;
 }
 
 #supCartSummaryList {
+  flex: 1 1 auto;
+  min-height: 0;
   overflow-y: auto;
-  max-height: 55vh;
-  padding-right: 6px;
+  padding-right: 8px;
 }
 
 .mt-3 {
   margin-top: 14px;
+}
 }
