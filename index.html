@@ -8,7 +8,7 @@
 </head>
 <body>
 
-  <header class="topbar">
+ <header class="topbar">
     <div class="topbar-inner">
       <div class="brand-wrap">
         <div class="logo-box">🍺</div>
@@ -30,11 +30,11 @@
         <button data-tab="materie" class="tab-btn">🌾 Materie Prime</button>
         <button data-tab="ricette" class="tab-btn">📋 Ricette</button>
         <button data-tab="ordini-fornitori" class="tab-btn">📦 Ordini</button>
+        <button data-tab="carrello" class="tab-btn">🛒 Carrello</button>
         <button data-tab="ordini" class="tab-btn">🚚 Clienti</button>
       </div>
     </nav>
   </header>
-
   <main class="container">
 
     <!-- 0. PANORAMICA -->
@@ -233,6 +233,18 @@
           </div>
         </div>
 
+        <div id="cottaModeBox" class="cotta-mode-box" style="margin-top: 10px; display: flex; gap: 12px; align-items: center;">
+  <label style="display: flex; align-items: center; gap: 6px; cursor: pointer;">
+    <input type="radio" name="modalitaCotta" id="cottaSingola" value="1" checked>
+    <span><strong>Cotta Singola</strong> (×1)</span>
+  </label>
+
+  <label style="display: flex; align-items: center; gap: 6px; cursor: pointer;">
+    <input type="radio" name="modalitaCotta" id="cottaDoppia" value="2">
+    <span><strong>Cotta Doppia</strong> (×2)</span>
+  </label>
+</div>
+
         <div id="supIngredientsArea">
           <div class="sub-box">
             <label class="box-title">Malti e Cereali</label>
@@ -274,7 +286,31 @@
       </div>
     </section>
 
-    <!-- 4. ORDINI CLIENTI -->
+    <!-- 5. CARRELLO -->
+    <section id="sec-carrello" class="tab-section hidden">
+    <div class="card">
+      <div class="card-head">
+        <div>
+          <h2>Carrello Acquisti Materie Prime</h2>
+          <p class="muted" id="cartSectionSubtitle">Elenco modificabile in standby fino alla ricezione fisica in birrificio.</p>
+        </div>
+        <div class="btn-group">
+          <button id="btnCartPrintPdf" class="btn btn-light btn-sm">Stampa / PDF Ordine</button>
+          <button id="btnCartReceiveOrder" class="btn btn-green btn-sm">Ricezione Ordine</button>
+          <button id="btnCartDeleteDraft" class="btn btn-danger btn-sm">Cancella Carrello</button>
+        </div>
+      </div>
+      <div id="cartDraftMeta" class="mt-3"></div>
+      <div id="cartItemsList" class="mt-3"></div>
+      <div class="btn-group mt-3">
+        <select id="cartAddRawSelect" class="rec-ing-sel"></select>
+        <input id="cartAddRawQty" type="number" step="0.01" min="0" placeholder="Kg da aggiungere" class="rec-ing-qty" />
+        <button id="btnCartAddItem" class="btn btn-primary btn-sm">Aggiungi Voce</button>
+      </div>
+    </div>
+  </section>
+
+    <!-- 5. ORDINI CLIENTI -->
     <section id="sec-ordini" class="tab-section hidden">
       <div class="card">
         <div class="card-head">
@@ -436,12 +472,49 @@
       <div class="field">
         <label>Categoria</label>
         <select id="rawCat">
+          
           <option value="Malto">Malto</option>
           <option value="Luppolo">Luppolo</option>
           <option value="Lievito">Lievito</option>
           <option value="Coadiuvanti">Coadiuvanti</option>
           <option value="Imballaggi">Imballaggi</option>
         </select>
+      </div>
+      <div class="field"><label>Articolo</label><input type="text" id="rawName" placeholder="es. Malto Pilsner, Citra..." /></div>
+      <div class="field"><label>Quantità (KG)</label><input type="number" step="0.01" id="rawQty" value="0.00" /></div>
+      <div class="btn-group mt-3">
+        <button data-close="rawModal" class="btn btn-light">Annulla</button>
+        <button id="btnSaveRaw" class="btn btn-primary">Salva</button>
+      </div>
+    </div>
+  </div>
+
+  <div id="rawModal" class="modal-bg hidden">
+    <div class="modal">
+      <h3>Nuova Materia Prima</h3>
+      <div class="field">
+        <label>Categoria</label>
+        <select id="rawCat">
+          <option value="Malto">Malto</option>
+          <option value="Luppolo">Luppolo</option>
+          <option value="Lievito">Lievito</option>
+          <option value="Coadiuvanti">Coadiuvanti</option>
+          <option value="Imballaggi">Imballaggi</option>
+        </select>
+      </div>
+      <div class="field" id="rawSubcatWrap">
+        <label>Sottocategoria (soprattutto Malti)</label>
+        <input type="text" id="rawSubcat" list="maltSubcatOptions" placeholder="es. Pilsner, Pale, Munich, Vienna..." />
+        <datalist id="maltSubcatOptions">
+          <option value="Pilsner"></option>
+          <option value="Pale"></option>
+          <option value="Munich"></option>
+          <option value="Vienna"></option>
+          <option value="Caramello / Crystal"></option>
+          <option value="Tostati"></option>
+          <option value="Fiocchi / Cereali"></option>
+          <option value="Altro"></option>
+        </datalist>
       </div>
       <div class="field"><label>Articolo</label><input type="text" id="rawName" placeholder="es. Malto Pilsner, Citra..." /></div>
       <div class="field"><label>Quantità (KG)</label><input type="number" step="0.01" id="rawQty" value="0.00" /></div>
@@ -489,6 +562,6 @@
   </div>
 
   <script src="https://unpkg.com/@supabase/supabase-js@2"></script>
-  <script src="app.js?v=225"></script>
+  <script src="app.js?v=227"></script>
 </body>
 </html>
