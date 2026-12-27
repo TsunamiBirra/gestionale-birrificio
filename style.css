@@ -367,33 +367,17 @@ button:disabled {
   text-align: right;
   font-variant-numeric: tabular-nums;
 }
-
-/* CARRELLO: finestra contenuta nello schermo e lista interna scorrevole */
-.modal-bg {
-  overflow-y: auto;
-}
-
-.modal-lg {
-  max-width: 720px;
-  max-height: 88vh;
-  display: flex;
-  flex-direction: column;
-  overflow: hidden;
-}
-
-.modal-lg .card-head,
-.modal-lg .btn-group {
-  flex-shrink: 0;
+/* CARRELLO: finestra contenuta nello schermo e lista scorrevole */
+.modal.modal-lg {
+  max-width: 720px !important;
+  max-height: 85vh !important;
+  display: flex !important;
+  flex-direction: column !important;
+  overflow: hidden !important;
 }
 
 #supCartSummaryList {
-  flex: 1 1 auto;
-  min-height: 0;
-  overflow-y: auto;
-  padding-right: 8px;
-}
-
-.mt-3 {
-  margin-top: 14px;
-}
+  max-height: 55vh !important;
+  overflow-y: auto !important;
+  padding-right: 8px !important;
 }
